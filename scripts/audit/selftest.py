@@ -145,6 +145,7 @@ LIB = "crates/crosta/src/lib.rs"
 # defect made to the copy, the exit code expected with it); as it is, every case exits 0.
 Case = tuple[str, list[str], Optional[str], Optional[str], Callable[[], None], int]
 MESSAGE = "target/selftest-message"  # git-ignored, so the tree stays clean
+LIST = "target/selftest-list"  # a local list of forbidden sources, stating `none`
 CASES: list[Case] = [
     ("documents.py: a link that resolves to nothing",
      [PY, "scripts/audit/documents.py"], None, None,
@@ -183,6 +184,14 @@ CASES: list[Case] = [
     ("provenance_guard.py: a forbidden source's path",
      [PY, "scripts/hooks/provenance_guard.py"], hook_call("ls crates"),
      hook_call("cat " + FORBIDDEN_PATH), lambda: None, 2),
+    *[(f"provenance_guard.py --check: {what}",
+       ["env", f"CROSTA_FORBIDDEN_SOURCES={LIST}", PY, "scripts/hooks/provenance_guard.py", "--check"],
+       None, None, defect, 1)
+      for what, defect in [
+          ("no local list", lambda: (COPY / LIST).unlink()),
+          ("an empty local list", lambda: (COPY / LIST).write_text("# selftest\n") and None),
+          ("a local list stating none beside a name", append(LIST, "selftest-name\n")),
+      ]],
     ("pre-push: a push with a change not committed",
      ["sh", "scripts/hooks/pre-push", "origin"], "@PUSH@", None,
      append("selftest-untracked.txt", "selftest\n"), 1),
@@ -225,6 +234,7 @@ def main() -> int:
     for name, command, clean_input, broken_input, defect, code in CASES:
         reset()
         (COPY / MESSAGE).write_text("Change a rule\n")
+        (COPY / LIST).write_text("none\n")
         clean = run(command, clean_input, env)
         defect()
         broken = run(command, clean_input if broken_input is None else broken_input, env)

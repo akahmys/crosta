@@ -39,7 +39,7 @@ grep -E '^echo "\[' scripts/audit/verify_compliance.sh
 | `scripts/audit/documents.py`, and `cargo doc` with warnings denied | AGENTS.md writing rules 1, 2, 6, S3, the ADR index, no `CLAUDE.md`, crate READMEs, hidden items, retrospectives, every script named here, spikes' figures and what a finished spike keeps (PLANNING.md §3, §7); Rule 10 |
 | `scripts/audit/mutants.py` with no argument: each exclusion has its reason and kind, and excludes a mutant | T11 |
 | `cargo deny check` | 13 |
-| `scripts/hooks/provenance_guard.py --check` and `--scan`: the local list exists, and none of its names is in the tree, the history or a commit message | S1 |
+| `scripts/hooks/provenance_guard.py --check` and `--scan`: the local list exists and holds names or `none` alone, and none of its names is in the tree, the history or a commit message | S1 |
 | hooks installed; betterleaks over the tree, the history and every commit message, by the project's rules and the personal ones; `scripts/audit/paths.py`; each commit not yet pushed held to `scripts/hooks/commit_msg_check.py` | 14, L2 |
 | `scripts/audit/tests.py`: every test is in its crate's `test-list.txt`, and every listed test exists | T2 |
 | `scripts/audit/unchanged.py`: whether a file a test may read has changed since the last commit the tests passed at; where none has, the next step is left out, never on GitHub Actions | TESTING.md §4 |
@@ -86,7 +86,7 @@ git config core.hooksPath scripts/hooks
 
 | File, outside the repository | Holds |
 | :--- | :--- |
-| `$CROSTA_FORBIDDEN_SOURCES`, or `~/.config/crosta/forbidden-sources` | names of projects not to be read, one a line |
+| `$CROSTA_FORBIDDEN_SOURCES`, or `~/.config/crosta/forbidden-sources` | names of projects not to be read, one a line, or `none` alone where there is no such project |
 | `$PERSONAL_LEAKS`, or `~/.config/betterleaks/personal.toml` | betterleaks rules matching personal data |
 
 **Everything fails closed.** A missing `betterleaks` or a missing personal rule file stops

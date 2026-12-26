@@ -1,6 +1,6 @@
 # ADR-0004: Copyleft sources are not read, and dependencies are pure Rust and permissive
 
-- **Status**: Accepted
+- **Status**: Amended
 - **Date**: 2026-12-26
 
 ## Context
@@ -22,3 +22,14 @@ inside other programs, whatever their licence.
 
 Whether a use is lawful is the owner's judgement; this record only keeps the distance. No
 BLAS or LAPACK binding is available, so dense kernels are written or taken in Rust.
+
+## Amendment (2026-12-26): the local list may state that it is empty
+
+The audit asked the owner's local list of forbidden sources for at least one name, and the
+owner had none to give. A made-up name would have passed the check and guarded nothing, so
+the owner approved a statement instead:
+
+- A list whose one entry is `none` passes: there is no such project.
+- A missing list, an empty one, or `none` beside a name still fails, so that a list never
+  written is not read as one with nothing in it.
+- The programs `scripts/hooks/provenance_guard.py` names itself are blocked either way.
