@@ -17,5 +17,4 @@ The gate's answer depends on its tools' versions, and the owner's machine is one
 
 ## Consequences
 
-Raising a tool's version is a rule change. Nothing has been pushed yet, so the workflow
-has not run.
+Raising a tool's version is a rule change. Whether the workflow has run is in ROADMAP.md §1.

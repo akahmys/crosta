@@ -44,7 +44,7 @@ first, not before.
 ./
 ├── AGENTS.md, ARCHITECTURE.md, ROADMAP.md, README.md
 ├── PLANNING.md, CODING.md, TESTING.md, AUDITING.md
-├── PROVENANCE.md, CHANGELOG.md, LICENSE-MIT, LICENSE-APACHE
+├── PROVENANCE.md, CHANGELOG.md, SECURITY.md, LICENSE-MIT, LICENSE-APACHE
 ├── Cargo.toml, Cargo.lock, rust-toolchain.toml, clippy.toml, rustfmt.toml,
 │   deny.toml, .betterleaks.toml, .gitignore, .gitattributes
 ├── .agents/hooks.json           # Antigravity: the guard hooks

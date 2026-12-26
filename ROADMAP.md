@@ -7,13 +7,14 @@ Where the work is, what is next, what is open. The design is in
 
 As of 2026-12-26:
 
-- **Done**: the rules, the gate, the design (ADR-0001 to ADR-0007, accepted) and this roadmap. The crate holds no
-  analysis; `crates/crosta/tests/brodo_facts.rs` holds what the design takes from brodo.
+- **Done**: the rules, the gate, the design, this roadmap, SECURITY.md and the rules on
+  issues (ADR-0001 to ADR-0008, accepted). The crate holds no analysis;
+  `crates/crosta/tests/brodo_facts.rs` holds what the design takes from brodo.
 - **Waiting for the owner**: Q1, Q2 and Q3 (§3).
 - **Next**: once Q1 and Q2 are answered, the plan of spike A (P0).
 - **Unresolved**: none of the papers in PROVENANCE.md has been read for the project; no
-  prior solver of this kind in Rust has been looked for; the workflow has never run, nothing
-  having been pushed.
+  prior solver of this kind in Rust has been looked for; the workflow has never run on
+  Linux: GitHub did not start its first run, over the account's payments or spending limit.
 
 ## 2. Milestones
 
@@ -142,7 +143,8 @@ An open question is not decided by an implementation (PLANNING.md §2).
 | :--- | :--- |
 | Asked of brodo: how levels of grids correspond, and neighbours across them | After P4 settles them, with measurements; nothing is asked yet |
 | The check that a release breaks no user, brodo's V9 | Before 1.0 |
-| SECURITY.md, and rules on issues and pull requests | Before the repository is public (Q3) |
+| On GitHub, by the owner's leave: pull requests by collaborators only, and the label `owner-approved` made | Before the repository is public (Q3) |
+| On GitHub, by the owner's leave: private vulnerability reporting switched on, which a private repository does not offer | At once after it is public |
 
 ## 5. Risks, the gravest first
 

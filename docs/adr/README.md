@@ -38,3 +38,4 @@ A record is `Proposed` until the human accepts it.
 | [0005](0005-correctness-is-shown-by-convergence-and-by-tests-that-can-fail.md) | Correctness is shown by convergence and by tests that can fail |
 | [0006](0006-one-workflow-runs-the-gate-and-pins-its-tools.md) | One workflow runs the gate and pins its tools |
 | [0007](0007-solids-are-embedded-in-brodos-grid.md) | Solids are embedded in brodo's grid, and two spikes settle whether that holds |
+| [0008](0008-reports-are-taken-from-outside-and-code-is-not.md) | Reports are taken from outside, and code is not |

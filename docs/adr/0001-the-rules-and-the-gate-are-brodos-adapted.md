@@ -1,6 +1,6 @@
 # ADR-0001: The rules and the gate are brodo's, adapted
 
-- **Status**: Accepted
+- **Status**: Amended
 - **Date**: 2026-12-26
 
 ## Context
@@ -36,3 +36,8 @@ afresh would have had to find the same faults again.
 
 The first commit carries more rules than code. A fault found in a shared script has to be
 mended in two places.
+
+## Amendment (2026-12-26): SECURITY.md and the rules on issues
+
+They were taken from brodo after all, adapted, ahead of the repository becoming public
+(ADR-0008).
