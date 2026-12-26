@@ -1,6 +1,6 @@
 # ADR-0008: Reports are taken from outside, and code is not
 
-- **Status**: Accepted
+- **Status**: Amended
 - **Date**: 2026-12-26
 
 ## Context
@@ -28,3 +28,9 @@ As brodo does:
 A good patch is refused with the bad. GitHub offers private reporting on a public repository
 only, so for the moment between the switch and that setting SECURITY.md's link does not work.
 The label and who applied it are checked by hand: the gate needs no GitHub access.
+
+## Amendment (2026-12-26): the repository is public
+
+The owner made the repository public, which answered that half of Q3. Pull requests had been
+limited to collaborators and the label made before it, and private vulnerability reporting
+was switched on after it. When the crate is published stayed open, as Q3.
