@@ -1,0 +1,2 @@
+test brodo_facts a_wall_between_two_lattice_points_cannot_be_held
+test brodo_facts an_edge_whose_ends_differ_holds_one_crossing

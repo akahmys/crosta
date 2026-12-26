@@ -1,0 +1,15 @@
+[package]
+name = "crosta"
+description = "Finite element analysis of solids on brodo's sparse grids, with no body-fitted mesh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+
+[dependencies]
+brodo.workspace = true
+
+[lints]
+workspace = true
